@@ -69,7 +69,7 @@
         {
             try {
                 // Una contraseña vacía conserva la contraseña actual.
-                if ($contrasena === '') {
+                if ($contrasena === '' || $contrasena == ' ') {
                     $sql = "UPDATE USUARIOS SET nombre_usuario = ?, es_admin = ? WHERE idUsuario = ?";
                     $consulta = $this->conexion->prepare($sql);
                     $consulta->bind_param("sii", $nombre, $rol, $id);
